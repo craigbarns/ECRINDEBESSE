@@ -10,7 +10,7 @@
   const h = window.h, createClass = window.createClass;
   const SECTIONS = { accueil: '.hero', proprietaires: '#proprietaires', voyageurs: '#voyageurs', occasions: '#occasions',
     entretien: '#entretien', sancy: '#sancy', histoire: '#histoire', etapes: '.process', faq: '.faq', tarifs: '#tarifs',
-    contact: '#contact', reglages: '.hero' };
+    contact: '#contact', reglages: '.hero', hebergements: '#nos-gites' };
 
   // ---------- Aperçu en direct : la vraie page, avec les modifications en cours ----------
   let bundle = null;
@@ -72,6 +72,26 @@
     }
   });
   CMS.registerPreviewTemplate('zones', ZonePreview);
+
+  // Aperçu des gîtes
+  const GitePreview = createClass({
+    getInitialState() { return { loaded: !!bundle }; },
+    componentDidMount() { if (!bundle) ready.then(() => this.setState({ loaded: true })); },
+    render() {
+      if (!bundle) return h('p', { style: { fontFamily: 'sans-serif', padding: '40px', color: '#63685e' } }, 'Chargement de l’aperçu…');
+      const gite = withAssets(this.props.entry.get('data').toJS(), this.props.getAsset);
+      const data = Object.assign({}, bundle.data);
+      data.gites = (data.gites || []).filter(g => g.slug !== gite.slug).concat([gite]);
+      let html = '';
+      try {
+        const { renderGite } = window.EcrinHelpers(window.Handlebars, { keepUploads: true, partials: bundle.partials });
+        html = renderGite(bundle.giteTemplate, data, bundle.icons, gite);
+      } catch (e) { return h('p', { style: { padding: '40px' } }, 'Aperçu indisponible : ' + e.message); }
+      const body = (html.split(/<body[^>]*>/)[1] || html).split('</body>')[0].replace(/<script[\s\S]*?<\/script>/g, '');
+      return h('div', { className: 'ecrin-preview', dangerouslySetInnerHTML: { __html: body } });
+    }
+  });
+  CMS.registerPreviewTemplate('gites', GitePreview);
 
   CMS.registerPreviewStyle('/styles.css');
   CMS.registerPreviewStyle('/upgrade.css');

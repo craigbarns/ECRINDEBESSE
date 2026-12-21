@@ -17,18 +17,26 @@ for (const file of fs.readdirSync(path.join(ROOT, 'content'))) {
 data.zones = fs.readdirSync(path.join(ROOT, 'content/zones')).filter(f => f.endsWith('.json'))
   .map(f => JSON.parse(read(`content/zones/${f}`))).filter(z => z.slug && z.publier !== false);
 
+// Gîtes à louer, modifiables dans l'admin (avec leur planning de réservations)
+data.gites = fs.existsSync(path.join(ROOT, 'content/gites')) ? fs.readdirSync(path.join(ROOT, 'content/gites')).filter(f => f.endsWith('.json'))
+  .map(f => JSON.parse(read(`content/gites/${f}`))).filter(g => g.slug && g.publier !== false) : [];
+
 const partials = {};
 for (const f of fs.readdirSync(path.join(ROOT, 'src/partials'))) partials[path.basename(f, '.hbs')] = read(`src/partials/${f}`);
-const { render, renderZone, toOptimize, strip, SITE } = setup(Handlebars, { partials });
+const { render, renderZone, renderGite, renderGites, toOptimize, strip, SITE } = setup(Handlebars, { partials });
 const icons = read('src/icons.html');
 let html = render(read('src/page.hbs'), data, icons);
 const zonePages = data.zones.map(z => ({ slug: z.slug, html: renderZone(read('src/zone.hbs'), data, icons, z) }));
+if (data.gites.length) {
+  zonePages.push({ slug: 'gites', html: renderGites(read('src/gites.hbs'), data, icons) });
+  for (const g of data.gites) zonePages.push({ slug: 'gites/' + g.slug, html: renderGite(read('src/gite.hbs'), data, icons, g) });
+}
 
 // ---------- Copie des fichiers statiques ----------
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 const copy = (src, dest) => fs.cpSync(path.join(ROOT, src), path.join(DIST, dest || src), { recursive: true });
-['assets', 'admin', 'styles.css', 'upgrade.css', 'app.js', 'upgrade.js', 'google41e7d606cc4d3619.html', 'favicon.ico', 'site.webmanifest'].forEach(f => copy(f));
+['assets', 'admin', 'styles.css', 'upgrade.css', 'app.js', 'upgrade.js', 'gites.js', 'google41e7d606cc4d3619.html', 'favicon.ico', 'site.webmanifest'].forEach(f => copy(f));
 fs.writeFileSync(path.join(DIST, 'index.html'), html);
 for (const z of zonePages) {
   fs.mkdirSync(path.join(DIST, z.slug), { recursive: true });
@@ -38,7 +46,7 @@ for (const z of zonePages) {
 // ---------- Référencement : robots.txt, sitemap.xml, llms.txt ----------
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE}/sitemap.xml\n`);
-fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n${data.zones.map(z => `  <url><loc>${SITE}/${z.slug}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n`).join('')}</urlset>\n`);
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n${zonePages.map(z => `  <url><loc>${SITE}/${z.slug}/</loc><lastmod>${today}</lastmod><changefreq>${z.slug.startsWith('gites') ? 'weekly' : 'monthly'}</changefreq><priority>0.8</priority></url>\n`).join('')}</urlset>\n`);
 {
   const r = data.reglages, a = data.accueil, t = data.tarifs || {}, f = data.faq || {}, s = data.sancy || {};
   const lines = [
@@ -58,6 +66,7 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="
     ...(f.questions || []).flatMap(q => [`### ${strip(q.question)}`, strip(q.reponse), '']),
     `## Pages par secteur`,
     ...data.zones.map(z => `- [Conciergerie ${strip(z.lien)}](${SITE}/${z.slug}/) : ${strip(z.seo_description)}`), '',
+    ...(data.gites.length ? [`## Gîtes à louer`, ...data.gites.map(g => `- [${strip(g.nom)}](${SITE}/gites/${g.slug}/) : ${strip(g.accroche)} Jusqu’à ${g.capacite} personnes, ${g.chambres} chambres. Disponibilités et réservation sur la page.`), ''] : []),
     `## Contact`,
     `- Téléphone : ${r.telephone}`, `- E-mail : ${r.email}`, `- Site : ${SITE}/`, `- Demande de devis : ${SITE}/#contact`, ''
   ];
@@ -69,7 +78,7 @@ const pv = path.join(DIST, 'admin/preview');
 fs.mkdirSync(pv, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src/helpers.js'), path.join(pv, 'helpers.js'));
 fs.copyFileSync(require.resolve('handlebars/dist/handlebars.min.js'), path.join(pv, 'handlebars.min.js'));
-fs.writeFileSync(path.join(pv, 'bundle.json'), JSON.stringify({ template: read('src/page.hbs'), zoneTemplate: read('src/zone.hbs'), partials, icons, data }));
+fs.writeFileSync(path.join(pv, 'bundle.json'), JSON.stringify({ template: read('src/page.hbs'), zoneTemplate: read('src/zone.hbs'), giteTemplate: read('src/gite.hbs'), partials, icons, data }));
 
 // ---------- Optimisation des photos ----------
 (async () => {
@@ -85,6 +94,7 @@ fs.writeFileSync(path.join(pv, 'bundle.json'), JSON.stringify({ template: read('
     } catch {
       html = html.split('/' + out).join('/' + src);
       fs.writeFileSync(path.join(DIST, 'index.html'), html);
+      for (const z of zonePages) { z.html = z.html.split('/' + out).join('/' + src); fs.writeFileSync(path.join(DIST, z.slug, 'index.html'), z.html); }
     }
   }
   console.log(`Site construit dans dist/ (${toOptimize.size} photo(s) optimisée(s)).`);

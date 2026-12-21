@@ -44,7 +44,7 @@
   }));
   const yearEl = $('#year'); if (yearEl) yearEl.textContent = new Date().getFullYear();
   document.querySelectorAll('dialog').forEach(dialog => {
-    dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
       const bounds = dialog.getBoundingClientRect();
       if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
@@ -64,6 +64,25 @@
     if (link.dataset.service) form.elements.service.value = link.dataset.service;
     updateProfile();
   }));
+
+  // Demande de réservation arrivant d'une page gîte : ?demande=<gîte>&arrivee=AAAA-MM-JJ&depart=AAAA-MM-JJ
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get('demande');
+  if (wanted) {
+    const option = form.querySelector(`option[data-gite="${CSS.escape(wanted)}"]`);
+    if (option) {
+      form.elements.profil.value = 'voyageur';
+      form.elements.service.value = option.value;
+      updateProfile();
+      const fr = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+      const from = fr(params.get('arrivee')), to = fr(params.get('depart'));
+      const name = option.value.replace(/^Réservation : /, '');
+      form.elements.lieu.value = name;
+      if (!form.elements.message.value) form.elements.message.value = from && to
+        ? `Bonjour, je souhaite réserver ${name} du ${from} au ${to}, pour … personnes.`
+        : `Bonjour, je souhaite réserver ${name} du … au …, pour … personnes.`;
+    }
+  }
 
 
   form.addEventListener('submit', event => {

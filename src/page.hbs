@@ -87,6 +87,15 @@
       <p class="services-note">{{{t voyageurs.note}}} <a href="#contact">Échangeons sur vos envies.</a></p>
     </div></section>
 
+    {{#if gites}}<section class="gites-teaser section" id="nos-gites"><div class="wrap gites-teaser-inner">
+      {{#with gites.[0]}}<a class="gites-teaser-media reveal" href="/gites/{{slug}}/"><img src="{{img photos.[0].image}}" alt="{{nom}} : {{photos.[0].legende}}" loading="lazy" width="1800" height="1350"><span class="gite-badge"><svg><use href="#i-users"/></svg> {{capacite}} pers.</span></a>{{/with}}
+      <div class="reveal">
+        <p class="eyebrow">NOS GÎTES</p><h2>{{{t hebergements.accueil_titre}}}</h2><p>{{{t hebergements.accueil_texte}}}</p>
+        <ul class="gites-teaser-list">{{#each gites}}<li><a href="/gites/{{slug}}/"><strong>{{nom}}</strong><span>{{capacite}} personnes · {{lieu}}</span><svg><use href="#i-arrow"/></svg></a></li>{{/each}}</ul>
+        <a class="button button-green" href="/gites/">Voir nos gîtes et leurs disponibilités <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div></section>{{/if}}
+
     <section class="occasions section" id="occasions"><div class="wrap">
       <div class="center-heading reveal"><p class="eyebrow">{{occasions.surtitre}}</p><h2>{{{t occasions.titre}}}</h2><p class="center-intro">{{{t occasions.intro}}}</p></div>
       <div class="occasion-tabs reveal" role="tablist" aria-label="Choisir une occasion">
@@ -145,7 +154,7 @@
         <div class="form-grid"><label>Votre nom <span aria-hidden="true">*</span><input name="nom" autocomplete="name" placeholder="Prénom et nom" required maxlength="100"></label><label>Votre téléphone<input type="tel" name="telephone" autocomplete="tel" placeholder="06 00 00 00 00" maxlength="30"></label></div>
         <label>Votre e-mail <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required maxlength="150"></label>
         <label id="location-label">Où se situe votre logement ?<input name="lieu" placeholder="Besse, Super-Besse, Murol…" maxlength="150"></label>
-        <label>Ce qui vous intéresse<select name="service" id="service"><option value="Un accompagnement personnalisé">Un accompagnement personnalisé</option><option>Intendance et suivi</option><option>Accueil des voyageurs</option><option>Ménage et linge</option><option>Courses au drive</option><option>Décoration à thème</option><option>Entretien et dépannage</option></select></label>
+        <label>Ce qui vous intéresse<select name="service" id="service"><option value="Un accompagnement personnalisé">Un accompagnement personnalisé</option><option>Intendance et suivi</option><option>Accueil des voyageurs</option><option>Ménage et linge</option><option>Courses au drive</option><option>Décoration à thème</option><option>Entretien et dépannage</option>{{#each gites}}<option value="Réservation : {{nom}}" data-gite="{{slug}}">Réservation : {{nom}}</option>{{/each}}</select></label>
         <label>Quelques mots sur votre projet <span aria-hidden="true">*</span><textarea name="message" rows="3" placeholder="Votre logement, vos dates, vos envies…" required maxlength="2000"></textarea></label>
         <button class="button button-gold" type="submit" disabled>Préparer ma demande <svg><use href="#i-arrow"/></svg></button>
         <p class="form-note">* Champs obligatoires. Votre demande sera préparée pour votre messagerie. Rien n’est envoyé automatiquement.</p>

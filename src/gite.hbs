@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1c3029">
+  <title>{{gite.seo_titre}}</title>
+  <meta name="description" content="{{gite.seo_description}}">
+  <meta property="og:title" content="{{gite.seo_titre}}">
+  <meta property="og:description" content="{{gite.seo_description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="{{site_url}}{{img cover}}">
+  <meta property="og:url" content="{{site_url}}/gites/{{gite.slug}}/">
+  <meta property="og:site_name" content="Écrin de Besse">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{site_url}}/gites/{{gite.slug}}/">
+  <meta name="geo.region" content="FR-63">
+  <script type="application/ld+json">{{{jsonld}}}</script>
+{{> assets}}
+  <script src="/gites.js" defer></script>
+</head>
+<body class="local-page gite-page">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  {{{icons}}}
+{{> header}}
+
+  <main id="contenu">
+    <section class="hero hero-local hero-gite" aria-labelledby="hero-title">
+      <img class="hero-image" src="{{img cover}}" alt="{{gite.nom}} : {{coverLegend}}" width="1800" height="1350" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <canvas class="snow" aria-hidden="true"></canvas>
+      <div class="hero-content wrap">
+        <nav class="breadcrumb hero-in" style="--d:.05s" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="/gites/">Nos gîtes</a> <span aria-hidden="true">›</span> <span>{{gite.nom}}</span></nav>
+        <h1 class="eyebrow light hero-in" id="hero-title" style="--d:.1s"><span class="short-line"></span> {{gite.nom}} · gîte {{gite.capacite}} personnes près de Super-Besse</h1>
+        <p class="hero-title">{{{lines heroTitle}}}</p>
+        <div class="hero-actions hero-in" style="--d:.8s"><a class="button button-gold" href="#disponibilites">Voir les disponibilités <svg><use href="#i-arrow"/></svg></a><a class="button button-outline" href="/?demande={{gite.slug}}#contact">Demander une réservation</a></div>
+      </div>
+    </section>
+
+    <div class="gite-facts"><div class="wrap">
+      {{#if gite.capacite}}<span><svg><use href="#i-users"/></svg><strong>{{gite.capacite}}</strong> personnes</span>{{/if}}
+      {{#if gite.chambres}}<span><svg><use href="#i-bed"/></svg><strong>{{gite.chambres}}</strong> chambres</span>{{/if}}
+      {{#if gite.salles_eau}}<span><svg><use href="#i-bath"/></svg><strong>{{gite.salles_eau}}</strong> salles d’eau et WC</span>{{/if}}
+      {{#if gite.lieu}}<span><svg><use href="#i-pin"/></svg>{{gite.lieu}}</span>{{/if}}
+    </div></div>
+
+    <section class="section wrap gite-gallery-section" aria-label="Photos du gîte">
+      <div class="gite-gallery">
+        {{#each gite.photos}}{{#if (lt @index 5)}}<button class="gite-shot{{#if @first}} gite-shot-main{{/if}}" type="button" data-photo="{{@index}}" aria-label="Agrandir la photo : {{legende}}"><img src="{{img image}}" alt="{{legende}}" loading="{{#if @first}}eager{{else}}lazy{{/if}}" width="1800" height="1350">{{#if (eq @index 4)}}{{#if (gt ../gite.photos.length 5)}}<span class="gite-more"><svg><use href="#i-camera"/></svg> Voir les {{../gite.photos.length}} photos</span>{{/if}}{{/if}}</button>{{/if}}{{/each}}
+      </div>
+    </section>
+
+    <section class="section wrap gite-about">
+      <div class="reveal">
+        <p class="eyebrow">{{gite.type}}</p>
+        <h2>{{{t gite.nom}}}<br><em>{{gite.lieu}}</em></h2>
+        {{{p gite.description}}}
+        {{#if gite.tarif}}<p class="gite-price"><svg><use href="#i-calendar"/></svg> {{gite.tarif}}</p>{{/if}}
+      </div>
+      <aside class="gite-equip reveal" aria-label="Équipements">
+        <p class="local-label">Le gîte en bref</p>
+        <ul>{{#each gite.equipements}}<li>{{this}}</li>{{/each}}</ul>
+      </aside>
+    </section>
+
+    {{#if gite.options}}<section class="owners section gite-options-section"><div class="wrap">
+      <div class="center-heading reveal"><p class="eyebrow">EN OPTION</p><h2>Les petits plus<br><em>de votre séjour.</em></h2>{{#if gite.options_intro}}<p class="center-intro">{{{t gite.options_intro}}}</p>{{/if}}</div>
+      <div class="gite-options">{{#each gite.options}}<article class="local-card reveal" style="--d:{{delay @index}}s"><span class="gite-opt-icon"><svg><use href="#{{icon icone}}"/></svg></span><h3>{{titre}}</h3></article>{{/each}}</div>
+      {{#if gite.conclusion}}<p class="gite-conclusion reveal">{{{t gite.conclusion}}}</p>{{/if}}
+    </div></section>{{/if}}
+
+    <section class="section wrap gite-dispo" id="disponibilites" aria-labelledby="dispo-title">
+      <div class="section-heading reveal"><div><p class="eyebrow">DISPONIBILITÉS</p><h2 id="dispo-title">Choisissez<br><em>vos dates.</em></h2></div><p>Cliquez sur votre jour d’arrivée, puis sur votre jour de départ : nous vous confirmons la disponibilité et le tarif rapidement.</p></div>
+      <div class="calendar" data-calendar data-slug="{{gite.slug}}" data-name="{{gite.nom}}">
+        <div class="cal-head"><button type="button" class="cal-nav" data-cal-prev aria-label="Mois précédents"><svg><use href="#i-left"/></svg></button><p class="cal-range" aria-live="polite"></p><button type="button" class="cal-nav" data-cal-next aria-label="Mois suivants"><svg><use href="#i-right"/></svg></button></div>
+        <div class="cal-months"></div>
+        <div class="cal-legend"><span><i class="lg-free"></i> Disponible</span><span><i class="lg-booked"></i> Réservé</span><span><i class="lg-sel"></i> Votre sélection</span></div>
+        <div class="cal-selection" hidden><p class="cal-sel-text"></p><div class="cal-sel-actions"><a class="button button-gold cal-request" href="/?demande={{gite.slug}}#contact">Demander ces dates <svg><use href="#i-arrow"/></svg></a><button type="button" class="text-link cal-reset">Effacer</button></div></div>
+      </div>
+      <noscript><p>Périodes déjà réservées :</p></noscript>
+      <ul class="cal-booked-list">{{#each bookedList}}<li>Réservé du {{this.debut}} au {{this.fin}}{{#if this.note}} ({{this.note}}){{/if}}</li>{{/each}}</ul>
+      <script type="application/json" id="gite-bookings">{{{bookingsJson}}}</script>
+    </section>
+
+    <section class="contact section local-cta"><canvas class="snow snow-soft" aria-hidden="true"></canvas><div class="wrap local-cta-inner reveal">
+      <p class="eyebrow light">RÉSERVATION DIRECTE</p><h2>Envie de séjourner<br><em>à {{gite.nom}} ?</em></h2><p>Laetitia vous répond rapidement pour confirmer vos dates, le tarif et les options de votre séjour.</p>
+      <div class="hero-actions"><a class="button button-gold" href="/?demande={{gite.slug}}#contact">Demander une réservation <svg><use href="#i-arrow"/></svg></a><a class="button button-outline" href="tel:{{tel reglages.telephone}}"><svg><use href="#i-phone"/></svg> {{reglages.telephone}}</a></div>
+      {{#if others}}<p class="local-others">Nos autres gîtes : {{#each others}}<a href="/gites/{{slug}}/">{{nom}}</a>{{#unless @last}} · {{/unless}}{{/each}}</p>{{/if}}
+    </div></section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photos du gîte">
+    <button class="lb-close" type="button" aria-label="Fermer" data-lb-close>×</button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Photo précédente" data-lb-prev><svg><use href="#i-left"/></svg></button>
+    <figure><img alt="" id="lb-img"><figcaption id="lb-cap"></figcaption></figure>
+    <button class="lb-nav lb-next" type="button" aria-label="Photo suivante" data-lb-next><svg><use href="#i-right"/></svg></button>
+    <script type="application/json" id="gite-photos">{{{photosJson}}}</script>
+  </dialog>
+{{> footer}}
+</body>
+</html>

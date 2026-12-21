@@ -1,0 +1,107 @@
+{
+  "nom": "Gîte L’Étable",
+  "slug": "gite-l-etable",
+  "publier": true,
+  "ordre": 1,
+  "type": "Grand gîte de charme dans une ferme",
+  "slogan": "Une ferme de charme\n*face au lac Pavin.*",
+  "accroche": "Une ferme authentique au cœur du Sancy, à 5 minutes de Super-Besse, avec vue sur le lac Pavin.",
+  "lieu": "À 5 min de Super-Besse · vue sur le lac Pavin",
+  "capacite": 14,
+  "chambres": 4,
+  "salles_eau": 4,
+  "tarif": "Tarifs sur demande",
+  "photos": [
+    {
+      "image": "/assets/gites/etable/01-salon.webp",
+      "legende": "Salon convivial sous les poutres"
+    },
+    {
+      "image": "/assets/gites/etable/02-salle-a-manger.webp",
+      "legende": "Grande salle à manger pour 14 personnes"
+    },
+    {
+      "image": "/assets/gites/etable/03-chambre-mezzanine.webp",
+      "legende": "Chambre avec mezzanine et poutres apparentes"
+    },
+    {
+      "image": "/assets/gites/etable/04-chambre-loft.webp",
+      "legende": "Chambre loft lumineuse et chaleureuse"
+    },
+    {
+      "image": "/assets/gites/etable/05-cuisine.webp",
+      "legende": "Cuisine professionnelle équipée"
+    },
+    {
+      "image": "/assets/gites/etable/06-chambre-double.webp",
+      "legende": "Chambre double"
+    },
+    {
+      "image": "/assets/gites/etable/07-chambre-familiale.webp",
+      "legende": "Chambre familiale"
+    },
+    {
+      "image": "/assets/gites/etable/08-salle-d-eau.webp",
+      "legende": "Salle d’eau et WC privatifs"
+    },
+    {
+      "image": "/assets/gites/etable/09-office.webp",
+      "legende": "Espace repas et office"
+    }
+  ],
+  "description": "Au cœur du massif du Sancy, découvrez ce grand gîte de charme situé dans une ferme, à 5 min de Super-Besse, avec vue sur le lac Pavin et à proximité du GR30.\n\nIdéal pour les familles et groupes d’amis, il accueille jusqu’à 14 personnes avec 4 chambres disposant chacune d’une salle d’eau et WC.\n\nProfitez d’une cuisine professionnelle équipée, d’une grande salle à manger, d’un salon convivial et d’un cadre idéal pour le ski, la randonnée et la découverte de l’Auvergne. Ménage et linge en option.",
+  "equipements": [
+    "Jusqu’à 14 personnes",
+    "4 chambres, chacune avec salle d’eau et WC",
+    "Cuisine professionnelle équipée",
+    "Grande salle à manger",
+    "Salon convivial avec baby-foot",
+    "Vue sur le lac Pavin",
+    "À proximité du GR30, Tour des lacs d’Auvergne",
+    "À 5 minutes des pistes de Super-Besse",
+    "Ménage et linge en option"
+  ],
+  "options_intro": "Pour agrémenter votre séjour, nous proposons également des prestations en option :",
+  "options": [
+    {
+      "titre": "Plateaux de charcuterie et de fromages",
+      "icone": "fromage"
+    },
+    {
+      "titre": "Plateaux raclette",
+      "icone": "raclette"
+    },
+    {
+      "titre": "Plateaux truffade",
+      "icone": "truffade"
+    },
+    {
+      "titre": "Décorations à thème pour anniversaires, Noël et autres occasions",
+      "icone": "cadeau"
+    },
+    {
+      "titre": "Courses en drive livrées au gîte et rangées dans le réfrigérateur et les placards",
+      "icone": "sac"
+    }
+  ],
+  "conclusion": "Le tout dans un cadre authentique au cœur du Sancy, avec vue sur le lac Pavin, à proximité du GR30 Tour des lacs d’Auvergne et à seulement 5 minutes de Super-Besse.",
+  "reservations": [
+    {
+      "debut": "2026-12-19",
+      "fin": "2027-01-02",
+      "note": "Noël et Nouvel An"
+    },
+    {
+      "debut": "2027-02-13",
+      "fin": "2027-02-20",
+      "note": ""
+    },
+    {
+      "debut": "2027-05-05",
+      "fin": "2027-05-09",
+      "note": ""
+    }
+  ],
+  "seo_titre": "Gîte L’Étable, 14 personnes près de Super-Besse, vue lac Pavin | Écrin de Besse",
+  "seo_description": "Grand gîte de charme pour 14 personnes dans une ferme à 5 min de Super-Besse, vue sur le lac Pavin : 4 chambres avec salle d’eau, cuisine professionnelle. Disponibilités et réservation."
+}

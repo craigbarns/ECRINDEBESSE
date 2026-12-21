@@ -222,6 +222,18 @@ collections:
           - { label: "Slogan (pied de page)", name: pied_slogan, widget: string }
           - { label: "Mention (tout en bas)", name: pied_mention, widget: string }
 
+      - name: hebergements
+        label: "🏡  Page « Nos gîtes »"
+        file: content/hebergements.json
+        fields:
+          - { label: "Titre principal (lu par Google)", name: surtitre, widget: string }
+          - { label: "Grand slogan", name: titre, widget: text }
+          - { label: Introduction, name: intro, widget: text }
+          - { label: "Bloc sur l'accueil · titre", name: accueil_titre, widget: text }
+          - { label: "Bloc sur l'accueil · texte", name: accueil_texte, widget: text }
+          - { label: "Titre Google", name: seo_titre, widget: string }
+          - { label: "Description Google", name: seo_description, widget: text }
+
       - name: reglages
         label: "⚙️  Coordonnées, logo & mentions légales"
         file: content/reglages.json
@@ -238,6 +250,64 @@ collections:
           - { label: "Bouton du menu", name: bouton_menu, widget: string }
           - { label: "Bouton d'appel (mobile)", name: barre_appel, widget: string }
           - { label: "Mentions légales", name: mentions_legales, widget: text, hint: "Raison sociale, adresse, SIRET, responsable de publication, hébergeur (Netlify, Inc., 512 2nd Street, San Francisco, CA 94107, USA)." }
+
+  - name: gites
+    label: "🏡  Nos gîtes"
+    label_singular: "gîte"
+    description: "Vos gîtes à louer : photos, description, options et planning des réservations. Pour bloquer des dates, ouvrez le gîte et ajoutez une période dans « Planning des réservations »."
+    folder: content/gites
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: nom
+    slug: "{{fields.slug}}"
+    summary: "🏡  {{fields.nom}}"
+    fields:
+      - label: "📅  Planning des réservations"
+        name: reservations
+        widget: list
+        summary: "{{fields.debut | date('DD/MM/YYYY')}} → {{fields.fin | date('DD/MM/YYYY')}}  {{fields.note}}"
+        label_singular: "période réservée"
+        add_to_top: true
+        hint: "Une ligne par réservation. Arrivée = premier jour du séjour ; départ = jour où les voyageurs partent (ce jour-là redevient libre pour une nouvelle arrivée). Les périodes passées peuvent être supprimées."
+        fields:
+          - { label: "Arrivée", name: debut, widget: datetime, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", picker_utc: true }
+          - { label: "Départ", name: fin, widget: datetime, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", picker_utc: true }
+          - { label: "Note (facultatif, visible sur le site)", name: note, widget: string, required: false, hint: "Ex. « Noël et Nouvel An ». Laissez vide pour ne rien afficher." }
+      - { label: "Nom du gîte", name: nom, widget: string }
+      - { label: "Adresse de la page", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', "Minuscules, chiffres et tirets uniquement"], hint: "Ex. gite-l-etable → ecrindebesse.fr/gites/gite-l-etable/. Évitez de la changer une fois publiée." }
+      - { label: "Page publiée", name: publier, widget: boolean, default: true, required: false }
+      - { label: "Ordre d'affichage", name: ordre, widget: number, value_type: int, default: 9 }
+      - { label: "Type de logement (petit surtitre)", name: type, widget: string }
+      - { label: "Slogan (grand titre sur la photo)", name: slogan, widget: text, hint: "Un retour à la ligne crée un saut de ligne ; *étoiles* = italique doré." }
+      - { label: "Accroche (texte court pour la liste des gîtes)", name: accroche, widget: text }
+      - { label: "Situation", name: lieu, widget: string, hint: "Ex. À 5 min de Super-Besse · vue sur le lac Pavin" }
+      - { label: "Nombre de personnes", name: capacite, widget: number, value_type: int }
+      - { label: "Nombre de chambres", name: chambres, widget: number, value_type: int }
+      - { label: "Nombre de salles d'eau", name: salles_eau, widget: number, value_type: int }
+      - { label: "Tarif affiché", name: tarif, widget: string, required: false, hint: "Ex. « À partir de 1 200 € la semaine » ou « Tarifs sur demande »." }
+      - label: "Photos"
+        name: photos
+        widget: list
+        summary: "{{fields.legende}}"
+        hint: "La première photo est la photo principale. Faites glisser pour changer l'ordre."
+        fields:
+          - { label: Photo, name: image, widget: image }
+          - { label: "Légende", name: legende, widget: string }
+      - { label: Description, name: description, widget: text, hint: "Une ligne vide = nouveau paragraphe." }
+      - { label: "Le gîte en bref (équipements)", name: equipements, widget: list, field: { label: "Équipement", name: item, widget: string } }
+      - { label: "Introduction des options", name: options_intro, widget: string, required: false }
+      - label: "Options"
+        name: options
+        widget: list
+        summary: "{{fields.titre}}"
+        fields:
+          - { label: Option, name: titre, widget: string }
+          - { label: "Icône", name: icone, widget: select, options: [ { label: "Fromage / charcuterie", value: fromage }, { label: "Raclette", value: raclette }, { label: "Poêle (truffade)", value: truffade }, { label: "Cadeau", value: cadeau }, { label: "Sac de courses", value: sac }, { label: "Sapin", value: sapin }, { label: "Cœur", value: coeur }, { label: "Étoile", value: etoile }, { label: "Flamme", value: flamme }, { label: "Lit", value: lit } ] }
+      - { label: "Phrase de conclusion", name: conclusion, widget: text, required: false }
+      - { label: "Titre Google (60 caractères environ)", name: seo_titre, widget: string }
+      - { label: "Description Google (150 caractères environ)", name: seo_description, widget: text }
 
   - name: zones
     label: "Pages par secteur"
